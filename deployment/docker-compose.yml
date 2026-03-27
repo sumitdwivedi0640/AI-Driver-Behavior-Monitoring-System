@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: ../backend
+    environment:
+      - VIDEO_SOURCE=0
+      - YOLO_FACE_CLASS_ID=0
+      - YOLO_EYE_CLASS_ID=1
+      - YOLO_PHONE_CLASS_ID=2
+      - TARGET_PROCESS_FPS=10
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ../frontend
+    ports:
+      - "5173:80"
+
+  nginx:
+    image: nginx:alpine
+    depends_on:
+      - backend
+      - frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+

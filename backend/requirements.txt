@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic-settings
+loguru
+opencv-python
+numpy
+ultralytics
+deep-sort-realtime
+mediapipe
+python-multipart
+
